@@ -122,4 +122,6 @@ export function drawText(x, y, pxi, txt, ctx) {
 
         x += pxi * 18;
     }
+
+    return x;
 }
