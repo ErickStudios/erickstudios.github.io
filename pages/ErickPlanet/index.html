@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>ErickPlanet - Map</title>
+    <link rel='stylesheet' href='../../src/styles/style.css'>
+    <style>
+        canvas#mapContainer {
+            width: 100%;
+            height: 100%;
+            background-image: url("MapResources/map.index.jpeg");
+            background-size: cover;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="mapContainer" width="800" height="600"></canvas>
+    <script type="module">
+        const canvas = document.getElementById('mapContainer');
+        if (canvas instanceof HTMLCanvasElement) {
+            let CamX = 0;
+            let CamY = 0;
+            let CamZoom = 100;
+            let ctx = canvas.getContext('2d');
+            let im = new Image();
+            im.src = import.meta.url + 'MapResources/map.index.jpeg';
+
+            im.onload = () => {
+                function render() {
+                    ctx.drawImage()
+                    requestAnimationFrame(render);
+                }
+                render();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,11 +1,24 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang='en'>
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0;url=resources/home/index.html">
-    <title>Erick Studios</title>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>ErickCraftStudios and ECS Markarian</title>
+    <link rel="stylesheet" href="src/styles/style.css">
 </head>
 <body>
-    <p>click here <a href="resources/home/index.html">click here</a>to continue.</p>
+    <header>
+        <button class="herfaneiro"><img src="logo.png" alt="ECS" style="width: 15px; height: min-content;"><h3 class="textStandart titledText">ErickCraftStudios</h3></button>
+        <button id="ModeSwitcher" class="herfaneiro textStandart"><h3 class="textStandart">DarkMode</h3></button>
+    </header>
+    <div class="content">
+        <h1 class="textStandart titledText">A</h1>
+    </div>
+    <script src="src/scripts/style.hand.js"></script>
+    <script>
+        document.getElementById('ModeSwitcher').addEventListener('click', (ev) => {
+            window.reloadStyle(window.styleThemeMode = !window.styleThemeMode);
+        });
+    </script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+body { margin: 0; padding: 0; }
+header { padding: 10px;display: flex; }
+.content { padding: 10px; }
+.textStandart { padding-block: 0; margin-block: 0; }
+.titledText { font-family: monospace; padding-inline: 10px; }
+.herfaneiro { background: none; }
+button.herfaneiro { display: flex; padding-block: 5px; width: min-content; border: none; }
+button.herfaneiro:hover { background: fixed; }
+button.herfaneiro:hover .textStandart { background: fixed; }
+img { padding-block: 0; margin-block: 0; }
