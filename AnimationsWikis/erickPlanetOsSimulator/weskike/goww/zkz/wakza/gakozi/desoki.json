@@ -1,0 +1,21 @@
+[
+    {
+        "elementType": "text",
+        "letterSize": 32,
+        "text": [
+            ["#0f0", "gak"],
+            ["#5f5", "oz"],
+            ["#562", "i"]
+        ],
+        "style": {
+            "margin": {"inline": [80, 10]},
+            "blockAlign": "center"
+        }
+    },
+    {"elementType": "text","letterSize": 24,"text": "gakozi gakiz gui gakozi",
+    "style": {"margin": {"inline": [10, 10]},"blockAlign": "center"}},
+    {"elementType": "text","letterSize": 16,"text": "zwad"},
+    {"elementType": "text","letterSize": 16,"text": "edikwok"},
+    {"elementType": "text","letterSize": 16,"text": "dudiguti kaid"},
+    {"elementType": "text","letterSize": 16,"text": "kiakoza kozeko"}
+]

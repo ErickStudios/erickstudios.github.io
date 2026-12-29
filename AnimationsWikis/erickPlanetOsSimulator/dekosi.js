@@ -1,5 +1,55 @@
 
-import * as gui_jiroke_suko from './../erickPlanetLang/langShower.js'
+import * as gui_jiroke_suko2 from './../erickPlanetLang/langShower.js'
+
+const weskike = new URL('weskike/', import.meta.url)
+
+const gui_jiroke_suko = {
+    drawLetter: gui_jiroke_suko2.drawLetter,
+    drawText: gui_jiroke_suko2.drawText,
+}
+const imageCache = new Map();
+
+function loadImage(src) {
+    if (imageCache.has(src)) {
+        return imageCache.get(src);
+    }
+
+    const img = new Image();
+
+    imageCache.set(src, img);
+    img.src = src;
+
+    return img;
+}
+
+function preloadImage(src) {
+    const img = loadImage(src);
+
+    if (img.complete) {
+        return img.naturalWidth > 0
+            ? Promise.resolve(img)
+            : Promise.reject(new Error(`No se pudo cargar: ${src}`));
+    }
+
+    return new Promise((resolve, reject) => {
+        img.addEventListener('load', () => resolve(img), { once: true });
+
+        img.addEventListener('error', () => {
+            reject(new Error(`No se pudo cargar: ${src}`));
+        }, { once: true });
+    });
+}
+
+async function preloadImages() {
+    const images = [
+        './akodfes/swaf_akodfe_ziko.png',
+        './okaizos/ake.png',
+        './okaizos/ookrao.png',
+        './okaizos/kozojiroke.png'
+    ];
+
+    await Promise.all(images.map(preloadImage));
+}
 
 // kisoni zorike'zikrizi = create variables
 const akodfe_jesioxi = document.getElementById('jesioxi'); // 
@@ -22,7 +72,7 @@ const keyboardConfig = {
 
     rows: [
         ['1', '2', '3', '4', '5', '6','7','8', '9', '0'],
-        ['c', 'w', 'e', 's', 'd', 'u', 'i', 'o', 'g'],
+        ['w', 'e', 'z', 'd', 'u', 'i', 'o', 'g'],
         ['a', 'n', 'f', 'k', 'b'],
         ['akio',' ','kisoni']
     ]
@@ -133,8 +183,12 @@ const akioke_suko = {
         },
         {
             pict: 'okaizos/ookrao',
-            task: ookrao
+            task: ookzao
         },
+        {
+            pict: 'okaizos/kozojiroke',
+            task: kozojiroke
+        }
     ],
     progs: []
 }
@@ -153,8 +207,117 @@ class ProgramOpen {
     }
 }
 
-function ookrao() {
+function kozojiroke() {
+    gui_jiroke_suko.drawText = (x, y, pxi, txt, ctx) => {
+        if (!ctx || !(ctx instanceof CanvasRenderingContext2D))
+            return;
+    
+        let lr = [];
+    
+        if (Array.isArray(txt)) {
+            lr = txt;
+        }
+        else if (typeof txt === 'string') {
+            for (let chr of txt.toLowerCase()) {
+                if (chr === ' ') {
+                    lr.push(null);
+                    continue;
+                }
+
+                lr.push(chr)
+            }
+        }
+    
+        for (let lt of lr) {
+            if (lt !== null) {
+                akodfe_zikrizi.font = `${22 * pxi}px monospace`;
+                akodfe_zikrizi.fillText(lt, x + (pxi * 6), y + (pxi * 16))
+            }
+    
+            x += pxi * 14;
+        }
+    
+        return x;
+    }
+}
+
+function resolveWokio(address) {
+    return new URL(address.replaceAll(/\s+/g, '/'), weskike.href);
+}
+
+function ookzao() {
     let ookrao1 = new ProgramOpen('ookrao');
+
+    class GUIElement {
+        /** @type { object[] } */
+        childs;
+        element;
+        get zikrizi() {
+            return this.childs;
+        }
+        constructor(el, childs=ookrao1.body) {
+            this.childs = childs;
+            this.element = el;
+        }
+        gikozaoSuko(action, callback) {
+            if (!('actions' in this.element)) this.element.actions = {};
+
+            if (!Array.isArray(this.element.actions[action] ?? null))
+                this.element.actions[action] = [];
+
+            this.element.actions[action].push(callback);
+        }
+        kisoniEkioWokio(Wokio) {
+            for (const child of this.childs) {
+                if (typeof child == 'object' && 'idName' in child) {
+                    if (typeof child.idName === 'string' && child.idName === Wokio) {
+                        return new GUIElement(child, Array.isArray(child?.childs) ? child.childs : [])
+                    }
+                } 
+            }
+        }
+    }
+
+    let xself = {};
+    xself.ake = new GUIElement(null);
+    function executePage(code, api) {
+        const run = new Function('ake', 'ozoki', code);
+        console.log(api)
+        run(api.ake, api.ozoki);
+    }
+    async function ozoki(url) {
+        const desokiJson = new URL('desoki.json', url);
+        const desokiJs = new URL('desoki.js', url);
+
+        const [jsonResp, jsResp] = await Promise.all([
+            fetch(desokiJson),
+            fetch(desokiJs)
+        ]);
+
+        if (!jsonResp.ok || !jsResp.ok) {
+            throw new Error('Page loading failed');
+        }
+
+        const body = await jsonResp.json();
+        const code = await jsResp.text();
+
+        ookrao1.body = body;
+        xself.ake.childs = body;
+
+        executePage(code, xself);
+    }
+    xself.ake.ozoki = ozoki;
+    xself.ozoki = resolveWokio;
+
+    xself.ake.ozoki(xself.ozoki('goww kwo ookzao '));
+
+    xself.onmessage = (event) => {
+        const code = event.data;
+
+        new Function(code)();
+    };
+
+    /*
     ookrao1.body.push({
         elementType: 'text',
         letterSize: 50,
@@ -176,7 +339,7 @@ function ookrao() {
     ookrao1.body.push({
         elementType: 'input',
         value: '',
-        placeholder: 'oroki...',
+        placeholder: 'ozoki...',
         focused: false,
         letterSize: 16,
         width: 400
@@ -187,8 +350,8 @@ function ookrao() {
         style: {
             blockAlign: 'center'
         },
-        text: 'oroki orioziko'
-    })
+        text: 'ozoki okioziko'
+    })*/
 
     akioke_suko.progs.push(ookrao1)
 }
@@ -211,13 +374,8 @@ function renderInputElement(win, element, y) {
 
     // Texto
     ctx.fillStyle = element.value ? '#222' : '#888';
-    ctx.font = `${element.letterSize}px monospace`;
 
-    ctx.fillText(
-        element.value || element.placeholder,
-        x + 8,
-        y + 25
-    );
+    gui_jiroke_suko.drawText(x, y + 12, element.letterSize / 16,  element.value || element.placeholder, akodfe_zikrizi);
 
     return y + height + 15;
 }
@@ -315,6 +473,19 @@ function keyboardPress(key) {
         activeInput.value = activeInput.value.slice(0, -1);
     }
     else if (key === 'kisoni') {
+        if (activeInput?.actions) {
+            if (activeInput.actions?.koriza) {
+                let korizaActs = activeInput.actions.koriza;
+                if (Array.isArray(korizaActs)) {
+                    let ev = {
+                        zikrizi: activeInput.value
+                    }
+                    for (const cb of korizaActs) {
+                        cb(ev);
+                    }
+                }
+            }
+        }
         console.log('Input submitted:', activeInput.value);
     }
     else {
@@ -385,52 +556,27 @@ if (!(akodfe_zikrizi instanceof CanvasRenderingContext2D)) {
 
 // sudakodfe akodfe = draw image
 function suko_akodfe(bg) {
-    return new Promise((resolve, reject) => {
-        const akodfe = new Image();
+    const img = imageCache.get(`./akodfes/${bg}.png`);
 
-        akodfe.onload = () => {
-            akodfe_zikrizi.drawImage(
-                akodfe,
-                0,
-                0,
-                akodfe_jesioxi.width,
-                akodfe_jesioxi.height
-            );
-
-            resolve(akodfe);
-        };
-
-        akodfe.onerror = () => {
-            reject(new Error(`No se pudo cargar: ${bg}`));
-        };
-
-        akodfe.src = `./akodfes/${bg}.png`;
-    });
+    if (img?.complete && img.naturalWidth > 0) {
+        akodfe_zikrizi.drawImage(
+            img,
+            0,
+            0,
+            akodfe_jesioxi.width,
+            akodfe_jesioxi.height
+        );
+    }
 }
+
 
 // sudakodfe akodfe = draw image 2
 function suko_akodfe2(pict, x, y, w, h) {
-    return new Promise((resolve, reject) => {
-        const akodfe = new Image();
+    const img = imageCache.get(`./${pict}.png`);
 
-        akodfe.onload = () => {
-            akodfe_zikrizi.drawImage(
-                akodfe,
-                x,
-                y,
-                w,
-                h
-            );
-
-            resolve(akodfe);
-        };
-
-        akodfe.onerror = () => {
-            reject(new Error(`No se pudo cargar: ${pict}`));
-        };
-
-        akodfe.src = `./${pict}.png`;
-    });
+    if (img?.complete && img.naturalWidth > 0) {
+        akodfe_zikrizi.drawImage(img, x, y, w, h);
+    }
 }
 
 // kisoni akio ekio [x1, y2] ekiako [x2, y2] / get distance data from [x1, y1] to [x2, y2]
@@ -466,7 +612,7 @@ function getTaskAt(x, y) {
 }
 
 // sudakodfe akioke Suko / draw taskbar
-async function sudakodfe_akiokeSuko() {
+function sudakodfe_akiokeSuko() {
     const { iconSize, gap, y: iconY } = taskbarConfig;
 
     const totalWidth =
@@ -494,7 +640,7 @@ async function sudakodfe_akiokeSuko() {
             );
         }
 
-        await suko_akodfe2(
+        suko_akodfe2(
             item.pict,
             x,
             iconY,
@@ -510,8 +656,8 @@ function renderWindows() {
     }
 }
 
-async function update() {
-    await suko_akodfe('swaf_akodfe_ziko');
+function update() {
+    suko_akodfe('swaf_akodfe_ziko');
     akodfe_zikrizi.fillStyle = '#444'
 
     let da = new Date()
@@ -523,7 +669,7 @@ async function update() {
     akodfe_zikrizi.fillStyle = '#222';
     akodfe_zikrizi.fillRect(0, 510, 800, 90);
 
-    await sudakodfe_akiokeSuko();
+    sudakodfe_akiokeSuko();
 
     renderWindows();
 }
@@ -546,31 +692,18 @@ async function render() {
 }
 
 function getKeyboardKeyAt(px, py) {
-    const config = keyboardConfig;
+    const layout = getKeyboardLayout();
 
-    for (let row = 0; row < config.rows.length; row++) {
-        const keys = config.rows[row];
-
-        let x = config.x + 20;
-        const y = config.y + 10 +
-            row * (config.keyHeight + config.gap);
-
-        for (const key of keys) {
-            const width = config.keyWidth;
-
-            // drawText avanza 22 * tamaño por glifo.
-            const textWidth = key.length * 22 * (width / 16);
-
+    for (const row of layout) {
+        for (const key of row) {
             if (
-                px >= x &&
-                px <= x + textWidth &&
-                py >= y &&
-                py <= y + config.keyHeight
+                px >= key.x &&
+                px <= key.x + key.width &&
+                py >= key.y &&
+                py <= key.y + key.height
             ) {
-                return key;
+                return key.key;
             }
-
-            x += textWidth + config.gap;
         }
     }
 
@@ -603,4 +736,9 @@ akodfe_jesioxi.addEventListener('click', () => {
     if (task) task.task();
 });
 
-render()
+async function main() {
+    await preloadImages();
+    render();
+}
+
+main().catch(console.error);

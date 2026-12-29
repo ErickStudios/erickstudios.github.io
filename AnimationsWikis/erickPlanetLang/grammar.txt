@@ -1,0 +1,77 @@
+ee = a
+xi = b/v
+ki = k/c/q
+bxi = z/s
+iid = d
+ae = e
+fae = f/r
+je = g/j/h/w/x
+ei = i/y
+ein = n/m
+uu = o
+ou = u
+
+akoduu'je
+
+'ee', 'ki', 'uu', 'iid', 'fae', 'ae' = ambiente
+
+eekiuuiidfae
+
+akodfe = ambiente/imagen
+
+'iid', 'ae', 'ki', 'uu', 'bxi', 'eii' = índice
+
+dekosi = índice
+
+jesio = fingir
+koiko = ser/estar
+eud = de/referiendose/sobre
+kizoni = hacer/crear/opeara/obtener/agarrar/crear/otorgar
+suko = función/automatico/robot/sistema/automata
+jiroke = hablar/decir/idioma
+gui = el/ella/nuesto/nuestra/ello/ella/nosotros/nosotra
+ziko = aérea/aire/volador/flotar
+zikori = estilo/moda/atuendo/ropa
+zikrizi = datos/recordatorios
+zorike = que varian/cambiables/erráticos
+akodfe'jesioxi = ambiente simulado / vivir en mentiras / imagen ficticio
+zji = negar
+zje = afirmar
+gikozao = agregar
+giroje = prometer/creer/confiar 
+sudakodfe = dibujar/pintar
+oka = hola/hey/que onda
+okefa = adios/hasta pronto
+ake = yo/tu/mi
+akeki = a ti/a el/a ella
+okaizo = recursos/materiales
+koriza = señalar/apuntar/interactuar
+akio = distancia/separación/alejar
+ekio = desde
+ekiako = hacia/hasta
+akioke = contenedor/barra/area/mochila
+kirakeo = mensaje/alerta/advertencia/texto
+ozoki = buscar/localizar
+okioziko = listo/inteligente
+kozoki = convertidor
+weskig = compartir
+weskike = conectar/red
+wokio = nombre
+kiwoka = de que forma/como
+kawoza = ahora/hoy/en este momento/hora
+goww = nombre del protocolo de internet
+oozikio = nombre de plataforma comunitaria de proyectos
+ookzao = nombre buscador inteligente
+zikazoki = persona
+zikazo = ciudadano
+zkz = nombre del protocolo de internet para servicios ciudadanos
+wakza = viajar/transportarse/ir a algún lugar
+waki = caminar/correr
+gakozi = volar/vuelos/aire/cielo
+kaid = ciudad/pueblo/metropolis/entidad
+kozeko = bosque/jungla
+kiakoza = magico
+
+zwad
+
+!(*\w* => [*]) = $*

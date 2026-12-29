@@ -1,0 +1,35 @@
+[
+    {
+        "elementType": "text",
+        "letterSize": 50,
+        "style": {
+            "margin": {"inline": [80, 10]},
+            "blockAlign": "center"
+        },
+        "text": [
+            ["#a00", "o"],
+            ["#a60", "o"],
+            ["#a80", "k"],
+            ["#a80", "z"],
+            ["#00a", "a"],
+            ["#0a3", "o"]
+        ]
+    },
+    {
+        "elementType": "input",
+        "idName": "ozokiSuko",
+        "value": "",
+        "placeholder": "ozoki...",
+        "focused": false,
+        "letterSize": 16,
+        "width": 400
+    },
+    {
+        "elementType": "text",
+        "letterSize": 16,
+        "style": {
+            "blockAlign": "center"
+        },
+        "text": "ozoki okioziko"
+    }
+]

@@ -120,7 +120,7 @@ export function drawText(x, y, pxi, txt, ctx) {
             drawLetter(x, y, pxi, lt, ctx);
         }
 
-        x += pxi * 18;
+        x += pxi * 16;
     }
 
     return x;
