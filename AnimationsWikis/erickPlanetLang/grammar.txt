@@ -70,8 +70,16 @@ waki = caminar/correr
 gakozi = volar/vuelos/aire/cielo
 kaid = ciudad/pueblo/metropolis/entidad
 kozeko = bosque/jungla
-kiakoza = magico
-
+kiakoza = mágico/misterioso
+gakiz = en/usando/aprovechando
+gazike = recargar/regenerar/revivir
+wakzaki = transporte terrestre/camioneta/autobus
+gakaozi = aerotrenbus
+kodiguzde = combtibuslbe
+daka = punto decimal
+oki = o
+dokei = y/tambien
+okiokei = o también incluso
 zwad
 
 !(*\w* => [*]) = $*
